@@ -1,0 +1,35 @@
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Secrets and environment files: never commit these
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+credentials*.json
+
+# Local tooling, notes and source material that stay off the public site
+serve.py
+MEDIA.md
+*.log
+*.tmp
+node_modules/
+*.zip
+*.rar
+*.docx
+*.psd
+*.blend
+*.fbx
+*.glb
+*.rbxl
+*.rbxm
+*.mov
+*.MOV
+originals/
