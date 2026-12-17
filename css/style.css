@@ -78,7 +78,7 @@ code { font: 400 12px var(--mono); color: var(--sys, var(--muted)); }
 .hero-links { margin-top: 20px; }
 @media (max-width: 959px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .portrait { grid-column: 1; grid-row: 1; aspect-ratio: 4 / 5; max-height: 78svh; }
+  .portrait { grid-column: 1; grid-row: 1; width: 100%; height: min(125vw, 78svh); }
   .portrait img { object-position: 48% 26%; }
   .hero-text { grid-row: 2; padding: 30px var(--gutter) 56px; }
   .windows { gap: 8px; max-width: none; }
@@ -323,13 +323,18 @@ html:not(.js) .chain { display: none; }
 @keyframes lb { from { opacity: 0; transform: scale(.97) } to { opacity: 1; transform: none } }
 
 /* ---------- Scroll motion ---------- */
-@media (min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+/* The page slides over the hero. This is kept with reduced motion (the hero itself stays still);
+   only the zoom, drift and parallax are dropped there. */
+@media (min-width: 960px) and (min-height: 640px) {
   .hero { position: sticky; top: 0; height: 100vh; z-index: 0; }
   .hero::after { content: ""; position: absolute; inset: 0; background: #16130f; opacity: calc(var(--cover, 0) * .55); pointer-events: none; }
-  .hero .portrait img { transform: scale(calc(1 + var(--cover, 0) * .06)); transform-origin: 50% 30%; }
-  .hero-text { transform: translateY(calc(var(--cover, 0) * -70px)); opacity: calc(1 - var(--cover, 0) * 1.1); }
+  .hero-text { opacity: calc(1 - var(--cover, 0) * 1.1); }
   main > section:not(.hero) { z-index: 1; }
   .built { border-radius: 22px 22px 0 0; box-shadow: 0 -24px 60px rgba(30,18,8,.22); }
+}
+@media (min-width: 960px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .hero .portrait img { transform: scale(calc(1 + var(--cover, 0) * .06)); transform-origin: 50% 30%; }
+  .hero-text { transform: translateY(calc(var(--cover, 0) * -70px)); }
 }
 .js .wipe { clip-path: inset(0 0 100% 0); transition: clip-path 1s var(--ease) var(--d, 0ms); }
 .js .wipe.in { clip-path: inset(0 0 0 0); }
@@ -339,4 +344,8 @@ html:not(.js) .chain { display: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  /* Reduced motion: things still appear as you scroll, by fading only. */
+  .js .wipe { clip-path: none; opacity: 0; transition: opacity .7s ease var(--d, 0ms) !important; }
+  .js .wipe.in { opacity: 1; }
+  .js .reveal { transform: none; transition: opacity .7s ease !important; }
 }

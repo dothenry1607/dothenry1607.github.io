@@ -253,7 +253,6 @@ $$(".index, .frag-head, .vision, .fx, .invest, .diagram, .rav-grid, .dpg-grid, .
 
 /* ---------- Scroll motion: the hero is covered by the page; media wipes up into view ---------- */
 (function scrollMotion() {
-  if (reduced) return;
   const wipes = $$(".art li, .fx-stage, .iv-media, .rav-stage, .terminal, .life-grid > figure, .index li, .more-body .strip");
   wipes.forEach((el, i) => { el.classList.add("wipe"); el.style.setProperty("--d", `${(i % 4) * 90}ms`); });
   // Observe each wipe's parent: a fully clipped element never counts as visible.
@@ -267,6 +266,7 @@ $$(".index, .frag-head, .vision, .fx, .invest, .diagram, .rav-grid, .dpg-grid, .
     ticking = false;
     const p = Math.min(1, Math.max(0, scrollY / innerHeight));
     hero.style.setProperty("--cover", p.toFixed(3));
+    if (reduced) return; // no parallax drift with reduced motion
     for (const el of par) {
       if (!el.isConnected) continue; // the piano preview is swapped out once "Listen" is pressed
       const r = el.parentElement.getBoundingClientRect();
